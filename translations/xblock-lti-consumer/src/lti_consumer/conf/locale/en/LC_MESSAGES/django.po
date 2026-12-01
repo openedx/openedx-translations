@@ -17,6 +17,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: admin.py:56
+msgid "Identity"
+msgstr ""
+
+#. Translators: "Creation Context" is the course, organization or site the
+#. configuration was created in.
+#: admin.py:60
+msgid "Creation Context"
+msgstr ""
+
+#: admin.py:63 models.py:187
+msgid "LTI 1.1"
+msgstr ""
+
+#: admin.py:66 models.py:188
+msgid "LTI 1.3"
+msgstr ""
+
+#. Translators: "Services" means the LTI Advantage services (deep linking,
+#. AGS, NRPS).
+#: admin.py:81
+msgid "Services"
+msgstr ""
+
+#: admin.py:89
+msgid "Placement defaults"
+msgstr ""
+
+#: admin.py:104
+msgid "Privacy"
+msgstr ""
+
 #: lti_1p3/extensions/rest_framework/authentication.py:41
 msgid "Missing LTI 1.3 authentication token."
 msgstr ""
@@ -53,7 +85,7 @@ msgstr ""
 msgid "Existing"
 msgstr ""
 
-#: lti_xblock.py:263
+#: lti_xblock.py:263 models.py:298
 msgid "Display Name"
 msgstr ""
 
@@ -88,7 +120,7 @@ msgid ""
 "enter it in the text field on the right."
 msgstr ""
 
-#: lti_xblock.py:290
+#: lti_xblock.py:290 models.py:239
 msgid "LTI Version"
 msgstr ""
 
@@ -214,7 +246,8 @@ msgstr ""
 msgid "Programmatic"
 msgstr ""
 
-#: lti_xblock.py:406 templates/html/lti_studio_edit/_step_advantage.html:30
+#: lti_xblock.py:406 models.py:287
+#: templates/html/lti_studio_edit/_step_advantage.html:30
 #: templates/html/lti_studio_edit/_step_advantage.html:114
 #: templates/html/lti_studio_edit/_step_review.html:97
 #: templates/html/lti_studio_edit/_step_review.html:218
@@ -248,7 +281,7 @@ msgid ""
 "edX uses to launch the tool."
 msgstr ""
 
-#: lti_xblock.py:437
+#: lti_xblock.py:437 models.py:313
 msgid "Custom Parameters"
 msgstr ""
 
@@ -258,7 +291,7 @@ msgid ""
 "\"color=white\"]."
 msgstr ""
 
-#: lti_xblock.py:444
+#: lti_xblock.py:444 models.py:303
 msgid "Open tool in"
 msgstr ""
 
@@ -268,7 +301,7 @@ msgid ""
 "in a new window."
 msgstr ""
 
-#: lti_xblock.py:457
+#: lti_xblock.py:457 models.py:311
 msgid "Launch Button Text"
 msgstr ""
 
@@ -278,7 +311,7 @@ msgid ""
 "new window."
 msgstr ""
 
-#: lti_xblock.py:465
+#: lti_xblock.py:465 models.py:308
 msgid "Inline Height (px)"
 msgstr ""
 
@@ -286,7 +319,7 @@ msgstr ""
 msgid "Enter the height of the inline iframe in pixels."
 msgstr ""
 
-#: lti_xblock.py:473
+#: lti_xblock.py:473 models.py:309
 msgid "Modal Height (%)"
 msgstr ""
 
@@ -294,7 +327,7 @@ msgstr ""
 msgid "Enter the modal height as a percentage of the browser window."
 msgstr ""
 
-#: lti_xblock.py:481
+#: lti_xblock.py:481 models.py:310
 msgid "Modal Width (%)"
 msgstr ""
 
@@ -310,7 +343,7 @@ msgstr ""
 msgid "Enable this if the tool sends a numeric score back to Open edX."
 msgstr ""
 
-#: lti_xblock.py:495
+#: lti_xblock.py:495 models.py:300
 msgid "Grade Weight"
 msgstr ""
 
@@ -338,7 +371,7 @@ msgid ""
 "grade sync etc."
 msgstr ""
 
-#: lti_xblock.py:522
+#: lti_xblock.py:522 models.py:301
 msgid "Accept grades after due date"
 msgstr ""
 
@@ -377,7 +410,7 @@ msgstr ""
 msgid "Enable this to send the learner’s email address to the tool."
 msgstr ""
 
-#: lti_xblock.py:553
+#: lti_xblock.py:553 models.py:312
 msgid "Send extra parameters"
 msgstr ""
 
@@ -430,19 +463,19 @@ msgstr ""
 msgid "[LTI]: Real user not found against anon_id: {}"
 msgstr ""
 
-#: models.py:61
+#: models.py:61 models.py:198
 msgid "Platform's generated Private key. Keep this value secret."
 msgstr ""
 
-#: models.py:67
+#: models.py:67 models.py:204
 msgid "Platform's generated Private key ID"
 msgstr ""
 
-#: models.py:72
+#: models.py:72 models.py:209
 msgid "Platform's generated JWK keyset."
 msgstr ""
 
-#: models.py:78
+#: models.py:78 models.py:219
 msgid "Client ID used by LTI tool"
 msgstr ""
 
@@ -452,56 +485,431 @@ msgid ""
 "of lti_1p3_tool_public_key or lti_1p3_tool_keyset_url."
 msgstr ""
 
-#: models.py:203
-msgid "Configuration Stored on XBlock fields"
+#: models.py:193
+msgid "Context key"
 msgstr ""
 
-#: models.py:204
-msgid "Configuration Stored on this model"
+#: models.py:238
+msgid "Description"
 msgstr ""
 
-#: models.py:205
-msgid "Configuration Stored on external service"
+#: models.py:241
+msgid "Context type"
 msgstr ""
 
-#: models.py:239
-msgid "LTI configuration data."
+#: models.py:244
+msgid "Course"
+msgstr ""
+
+#: models.py:245
+msgid "Organization"
 msgstr ""
 
 #: models.py:246
+msgid "Site"
+msgstr ""
+
+#: models.py:253
+msgid "Active"
+msgstr ""
+
+#: models.py:255
+msgid ""
+"Inactive configurations cannot be linked to new placements or used by "
+"existing ones."
+msgstr ""
+
+#: models.py:259
+msgid "LTI 1.1 Launch URL"
+msgstr ""
+
+#: models.py:264
+msgid "LTI 1.3 Launch URL"
+msgstr ""
+
+#: models.py:266
+msgid "LTI 1.3 OpenID Connect (OIDC) Login URL"
+msgstr ""
+
+#: models.py:268
+msgid "LTI 1.3 Redirect URIs"
+msgstr ""
+
+#: models.py:269
+msgid "LTI 1.3 Deployment ID"
+msgstr ""
+
+#: models.py:271
+msgid "LTI 1.3 Tool Key Mode"
+msgstr ""
+
+#: models.py:273 templates/html/lti_studio_edit/_step_advantage.html:142
+msgid "Public Key"
+msgstr ""
+
+#: models.py:273 templates/html/lti_studio_edit/_step_advantage.html:152
+msgid "Keyset URL"
+msgstr ""
+
+#: models.py:279
+msgid "Enable LTI Advantage Deep Linking"
+msgstr ""
+
+#: models.py:281
+msgid "LTI Advantage Deep Linking launch URL"
+msgstr ""
+
+#: models.py:284
+msgid "LTI Advantage Assignment and Grade Services Mode"
+msgstr ""
+
+#: models.py:288
+msgid "Allow tools to submit grades only (declarative)"
+msgstr ""
+
+#: models.py:289
+msgid "Allow tools to manage and submit grade (programmatic)"
+msgstr ""
+
+#: models.py:294
+msgid "Enable LTI Advantage Names and Role Provisioning Services"
+msgstr ""
+
+#: models.py:299
+msgid "Enable grading"
+msgstr ""
+
+#: models.py:305
+msgid "Inline"
+msgstr ""
+
+#: models.py:305
+msgid "Modal"
+msgstr ""
+
+#: models.py:305
+msgid "New Window"
+msgstr ""
+
+#: models.py:323
+msgid "Created at"
+msgstr ""
+
+#: models.py:324
+msgid "Updated at"
+msgstr ""
+
+#: models.py:363 reusable.py:319
+msgid "A public key is required in public-key mode."
+msgstr ""
+
+#: models.py:367
+msgid "A keyset URL is required in keyset-URL mode."
+msgstr ""
+
+#: models.py:372
+msgid "Reusable LTI configuration"
+msgstr ""
+
+#: models.py:373
+msgid "Reusable LTI configurations"
+msgstr ""
+
+#: models.py:434
+msgid "Configuration Stored on XBlock fields"
+msgstr ""
+
+#: models.py:435
+msgid "Configuration Stored on this model"
+msgstr ""
+
+#: models.py:436
+msgid "Configuration Stored on external service"
+msgstr ""
+
+#: models.py:470
+msgid "LTI configuration data."
+msgstr ""
+
+#: models.py:477
 msgid "The URL of the external tool that initiates the launch."
 msgstr ""
 
-#: models.py:251
+#: models.py:482
 msgid "Client key provided by the LTI tool provider."
 msgstr ""
 
-#: models.py:257
+#: models.py:488
 msgid "Client secret provided by the LTI tool provider."
 msgstr ""
 
-#: models.py:346
+#: models.py:583
 msgid "LTI Configuration stores on XBlock needs a block location set."
 msgstr ""
 
-#: models.py:351
+#: models.py:588
 msgid ""
 "LTI Configuration using reusable configuration needs a external ID in "
 "\"x:y\" format."
 msgstr ""
 
-#: models.py:356
+#: models.py:593
 msgid "LTI Configuration for 1.3 requires passport to be set."
 msgstr ""
 
-#: models.py:361
+#: models.py:598
 msgid ""
 "CONFIG_ON_XBLOCK and CONFIG_EXTERNAL are not supported for LTI 1.3 "
 "Proctoring Services."
 msgstr ""
 
-#: models.py:369
+#: models.py:606
 msgid "Invalid LTI configuration."
+msgstr ""
+
+#: plugin/reusable_serializers.py:23 reusable.py:132
+msgid "Unknown field."
+msgstr ""
+
+#: plugin/reusable_serializers.py:31
+msgid ""
+"The scope this configuration is created for: course, organization, or site."
+msgstr ""
+
+#: plugin/reusable_serializers.py:35
+msgid ""
+"The course key or organization short name for the scope; omit it for a site "
+"scope."
+msgstr ""
+
+#: plugin/reusable_serializers.py:43 plugin/reusable_serializers.py:59
+msgid "The URL Open edX uses to launch the tool. Must be an HTTP or HTTPS URL."
+msgstr ""
+
+#: plugin/reusable_serializers.py:47
+msgid "The client key the tool expects. Omit it to generate one at creation."
+msgstr ""
+
+#: plugin/reusable_serializers.py:51
+msgid ""
+"The client secret shared with the tool. Omit it to generate one at creation."
+msgstr ""
+
+#: plugin/reusable_serializers.py:61 plugin/reusable_serializers.py:103
+msgid "The tool’s OpenID Connect login initiation URL."
+msgstr ""
+
+#: plugin/reusable_serializers.py:63 plugin/reusable_serializers.py:111
+msgid "How the tool’s public key is supplied: public_key or keyset_url."
+msgstr ""
+
+#: plugin/reusable_serializers.py:67
+msgid ""
+"The redirect URIs the tool may use during login; each must be an HTTP or "
+"HTTPS URL."
+msgstr ""
+
+#: plugin/reusable_serializers.py:71 plugin/reusable_serializers.py:115
+msgid ""
+"The tool’s public key. Required in public_key mode; not accepted in "
+"keyset_url mode."
+msgstr ""
+
+#: plugin/reusable_serializers.py:75 plugin/reusable_serializers.py:119
+msgid ""
+"The tool’s JWK keyset URL. Required in keyset_url mode; not accepted in "
+"public_key mode."
+msgstr ""
+
+#: plugin/reusable_serializers.py:79
+msgid ""
+"The client ID the tool uses for this platform. Omit it to generate one at "
+"creation."
+msgstr ""
+
+#: plugin/reusable_serializers.py:83
+msgid ""
+"The deployment ID the tool issued for this registration. Omit it to generate "
+"one at creation."
+msgstr ""
+
+#: plugin/reusable_serializers.py:92
+msgid ""
+"The URL Open edX uses to launch the tool. Client credentials cannot change "
+"after creation."
+msgstr ""
+
+#: plugin/reusable_serializers.py:100
+msgid "The URL Open edX uses to launch the tool."
+msgstr ""
+
+#: plugin/reusable_serializers.py:107
+msgid "The redirect URIs the tool may use during login."
+msgstr ""
+
+#: plugin/reusable_serializers.py:127
+msgid "Whether the tool may select content through Deep Linking."
+msgstr ""
+
+#: plugin/reusable_serializers.py:131
+msgid ""
+"The tool’s Deep Linking launch URL. Required when Deep Linking is enabled."
+msgstr ""
+
+#: plugin/reusable_serializers.py:135
+msgid ""
+"Assignment and Grade Services mode: disabled, declarative, or programmatic."
+msgstr ""
+
+#: plugin/reusable_serializers.py:138
+msgid "Whether the tool may read the names and roles of enrolled learners."
+msgstr ""
+
+#: plugin/reusable_serializers.py:147
+msgid "The default display name for placements linked to this configuration."
+msgstr ""
+
+#: plugin/reusable_serializers.py:150
+msgid "Default for whether the activity is graded."
+msgstr ""
+
+#: plugin/reusable_serializers.py:153
+msgid "Default grade weight for placements; zero or more."
+msgstr ""
+
+#: plugin/reusable_serializers.py:156
+msgid "Default for accepting grades the tool sends after the due date."
+msgstr ""
+
+#: plugin/reusable_serializers.py:159
+msgid "How placements open the tool: iframe, modal, or new_window."
+msgstr ""
+
+#: plugin/reusable_serializers.py:162
+msgid "Default inline iframe height in pixels; zero or more."
+msgstr ""
+
+#: plugin/reusable_serializers.py:165
+msgid "Default modal height as a percentage, from 0 to 100."
+msgstr ""
+
+#: plugin/reusable_serializers.py:168
+msgid "Default modal width as a percentage, from 0 to 100."
+msgstr ""
+
+#: plugin/reusable_serializers.py:172
+msgid "Default launch button label; leave blank to use the platform default."
+msgstr ""
+
+#: plugin/reusable_serializers.py:175
+msgid ""
+"Default for sending extra launch parameters, which may contain personal data."
+msgstr ""
+
+#: plugin/reusable_serializers.py:179
+msgid "Extra launch parameters, one key=value entry each."
+msgstr ""
+
+#: plugin/reusable_serializers.py:182
+msgid "Default for hiding the launch button and inline frame."
+msgstr ""
+
+#: plugin/reusable_serializers.py:190
+msgid "Stored choice for sharing the learner’s username with the tool."
+msgstr ""
+
+#: plugin/reusable_serializers.py:193
+msgid "Stored choice for sharing the learner’s full name with the tool."
+msgstr ""
+
+#: plugin/reusable_serializers.py:196
+msgid "Stored choice for sharing the learner’s email address with the tool."
+msgstr ""
+
+#: plugin/reusable_serializers.py:200
+msgid "Text of the notice about why learner data may be shared with the tool."
+msgstr ""
+
+#: plugin/reusable_serializers.py:203
+msgid ""
+"Stored choice for requiring learners to confirm the data sharing notice."
+msgstr ""
+
+#: plugin/reusable_serializers.py:211 plugin/reusable_serializers.py:242
+msgid "A name staff see when choosing a configuration to link to a placement."
+msgstr ""
+
+#: plugin/reusable_serializers.py:215 plugin/reusable_serializers.py:246
+msgid "An optional description of this configuration."
+msgstr ""
+
+#: plugin/reusable_serializers.py:217
+msgid "The LTI version: lti_1p1 or lti_1p3."
+msgstr ""
+
+#: plugin/reusable_serializers.py:219
+msgid ""
+"The scope this configuration belongs to; it is set once and cannot change."
+msgstr ""
+
+#: plugin/reusable_serializers.py:222
+msgid "LTI 1.1 connection settings; required for an lti_1p1 configuration."
+msgstr ""
+
+#: plugin/reusable_serializers.py:226
+msgid ""
+"LTI 1.3 connection and registration settings; required for an lti_1p3 "
+"configuration."
+msgstr ""
+
+#: plugin/reusable_serializers.py:228
+msgid "LTI Advantage service settings."
+msgstr ""
+
+#: plugin/reusable_serializers.py:229
+msgid "Default placement settings."
+msgstr ""
+
+#: plugin/reusable_serializers.py:230
+msgid "Privacy selections."
+msgstr ""
+
+#: plugin/reusable_serializers.py:252
+msgid ""
+"The LTI version: lti_1p1 or lti_1p3. Only a configuration without one may "
+"set it."
+msgstr ""
+
+#: plugin/reusable_serializers.py:256
+msgid ""
+"The scope this configuration belongs to. Send it on its own, only for an "
+"unassigned row."
+msgstr ""
+
+#: plugin/reusable_serializers.py:259
+msgid "LTI 1.1 connection settings; not accepted for an lti_1p3 configuration."
+msgstr ""
+
+#: plugin/reusable_serializers.py:262
+msgid "LTI 1.3 tool settings; not accepted for an lti_1p1 configuration."
+msgstr ""
+
+#: plugin/reusable_serializers.py:265
+msgid "LTI Advantage service settings; provided members replace stored values."
+msgstr ""
+
+#: plugin/reusable_serializers.py:268
+msgid "Default placement settings; provided members replace stored values."
+msgstr ""
+
+#: plugin/reusable_serializers.py:271
+msgid "Privacy selections; provided members replace stored values."
+msgstr ""
+
+#. Translators: course, organization and site are literal API values; do not
+#. translate them.
+#: plugin/reusable_views.py:153
+msgid "Use course, organization, or site."
 msgstr ""
 
 #: plugin/views.py:685
@@ -516,6 +924,189 @@ msgstr ""
 msgid ""
 "Please check that you have course staff permissions and double check this "
 "block's LTI settings."
+msgstr ""
+
+#: reusable.py:138
+msgid "A non-empty string is required."
+msgstr ""
+
+#: reusable.py:147
+msgid "A string is required."
+msgstr ""
+
+#: reusable.py:154
+msgid "This value is too long."
+msgstr ""
+
+#: reusable.py:164
+msgid "Enter a valid HTTP(S) URL."
+msgstr ""
+
+#: reusable.py:171
+msgid "A list of URLs is required."
+msgstr ""
+
+#: reusable.py:178
+msgid "A boolean is required."
+msgstr ""
+
+#: reusable.py:185
+msgid "An integer within the supported range is required."
+msgstr ""
+
+#: reusable.py:192
+msgid "A finite number within the supported range is required."
+msgstr ""
+
+#: reusable.py:200
+msgid "Private keys are not accepted."
+msgstr ""
+
+#: reusable.py:207
+msgid "A list is required."
+msgstr ""
+
+#: reusable.py:212
+msgid "Custom parameters must use the form key=value."
+msgstr ""
+
+#: reusable.py:220 reusable.py:243 reusable.py:274 reusable.py:566
+#: reusable.py:575 reusable.py:584
+msgid "Invalid reusable configuration settings."
+msgstr ""
+
+#: reusable.py:227
+msgid "A supported AGS mode is required."
+msgstr ""
+
+#: reusable.py:236
+msgid "Deep Linking requires an explicit launch URL."
+msgstr ""
+
+#: reusable.py:256
+msgid "A supported open-tool mode is required."
+msgstr ""
+
+#: reusable.py:307 reusable.py:488
+msgid "A supported LTI 1.3 tool-key mode is required."
+msgstr ""
+
+#: reusable.py:317 reusable.py:493
+msgid "Not accepted in public-key mode."
+msgstr ""
+
+#: reusable.py:322 reusable.py:498
+msgid "Not accepted in keyset URL mode."
+msgstr ""
+
+#: reusable.py:324
+msgid "A keyset URL is required in keyset URL mode."
+msgstr ""
+
+#: reusable.py:349 reusable.py:516
+msgid "A supported LTI version is required."
+msgstr ""
+
+#: reusable.py:353
+msgid "Connection settings must match the selected version."
+msgstr ""
+
+#: reusable.py:410
+msgid "Invalid reusable configuration."
+msgstr ""
+
+#: reusable.py:437
+msgid "A reusable configuration conflicts with an existing record."
+msgstr ""
+
+#: reusable.py:449
+msgid "Reusable configuration not found."
+msgstr ""
+
+#: reusable.py:514
+msgid "The LTI version is already set and cannot be changed."
+msgstr ""
+
+#: reusable.py:529
+msgid "An LTI version is required before connection settings."
+msgstr ""
+
+#: reusable.py:549
+msgid "Connection settings must match the configuration version."
+msgstr ""
+
+#: reusable.py:553
+msgid "Invalid connection settings."
+msgstr ""
+
+#: reusable.py:599
+msgid "Invalid reusable configuration changes."
+msgstr ""
+
+#: reusable.py:606
+msgid "You cannot manage this reusable configuration."
+msgstr ""
+
+#: reusable.py:619
+msgid "The update conflicts with an existing configuration."
+msgstr ""
+
+#: reusable_context.py:79 reusable_context.py:200
+msgid "The context key is too long."
+msgstr ""
+
+#: reusable_context.py:167
+msgid "A context with a type of course, organization, or site is required."
+msgstr ""
+
+#: reusable_context.py:169
+msgid "The context must contain only type and key."
+msgstr ""
+
+#: reusable_context.py:172
+msgid "A context type of course, organization, or site is required."
+msgstr ""
+
+#: reusable_context.py:175
+msgid "The site context must not include a key."
+msgstr ""
+
+#: reusable_context.py:179
+msgid "A context key is required for course and organization contexts."
+msgstr ""
+
+#: reusable_context.py:188
+msgid "Invalid course key."
+msgstr ""
+
+#: reusable_context.py:190
+msgid "A course key is required."
+msgstr ""
+
+#: reusable_context.py:192
+msgid "A full course key is required."
+msgstr ""
+
+#: reusable_context.py:211
+msgid ""
+"An authenticated, active account is required to manage reusable "
+"configurations."
+msgstr ""
+
+#: reusable_context.py:217
+msgid "Only Global Staff may use this Creation Context."
+msgstr ""
+
+#: reusable_context.py:226
+msgid "Only Global Staff may use a CCX course context."
+msgstr ""
+
+#: reusable_context.py:228
+msgid "Only a course administrator may use this course context."
+msgstr ""
+
+#: reusable_context.py:233
+msgid "Organization must match one unambiguous active registered organization."
 msgstr ""
 
 #: templates/html/lti-dl/dl_response_error.html:6
@@ -648,14 +1239,6 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: templates/html/lti_studio_edit/_step_advantage.html:142
-msgid "Public Key"
-msgstr ""
-
-#: templates/html/lti_studio_edit/_step_advantage.html:152
-msgid "Keyset URL"
-msgstr ""
-
 #: templates/html/lti_studio_edit/_step_review.html:22
 msgid "Grading"
 msgstr ""
@@ -714,6 +1297,10 @@ msgstr ""
 
 #: templates/html/lti_studio_edit/_stepper_header.html:33
 msgid "Review Options"
+msgstr ""
+
+#: tests/unit/test_reusable_context.py:138
+msgid "Translated"
 msgstr ""
 
 #: static/js/xblock_lti_consumer.js:145
