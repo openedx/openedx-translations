@@ -28,13 +28,32 @@ en:
   Actor ID: Actor ID
   Actor Id: Actor Id
   Actors Count: Actors Count
+  ? 'Applies to the Mastery Details section. Competencies Mastered Over Time: the
+    period each point covers. Time to Mastery: the unit of time to mastery (Hour and
+    shorter: hours, Day: days, Week: weeks, Month and longer: months).'
+  : 'Applies to the Mastery Details section. Competencies Mastered Over Time: the
+    period each point covers. Time to Mastery: the unit of time to mastery (Hour and
+    shorter: hours, Day: days, Week: weeks, Month and longer: months).'
   Approving State: Approving State
+  Assessment: Assessment
+  Assessment Engagement: Assessment Engagement
+  Assessment Grade Distribution: Assessment Grade Distribution
+  Assessment Key: Assessment Key
+  Assessment Name: Assessment Name
+  Assessment Overview: Assessment Overview
+  Assessment Snapshot: Assessment Snapshot
+  Assessment Status: Assessment Status
+  Assessments: Assessments
+  Assessments Below Rule: Assessments Below Rule
+  Assessments Met: Assessments Met
   At Risk: At Risk
   At-Risk Learners: At-Risk Learners
   Attempt: Attempt
+  Attempted: Attempted
   Attempted All Problems: Attempted All Problems
   Attempted At Least One Problem: Attempted At Least One Problem
   Attempts: Attempts
+  Available: Available
   Average Score: Average Score
   Avg % Correct on 1st Attempt: Avg % Correct on 1st Attempt
   Avg Attempts: Avg Attempts
@@ -47,6 +66,9 @@ en:
     Selected Learners
   Avg Score: Avg Score
   Avg Video Length (seconds): Avg Video Length (seconds)
+  Avg. Best Attempt Grade: Avg. Best Attempt Grade
+  Best Attempt Grade (%): Best Attempt Grade (%)
+  Best attempt: Best attempt
   Block ID: Block ID
   Block Id: Block Id
   Block Name: Block Name
@@ -64,6 +86,15 @@ en:
     Chart showing the number of registered users over the selected time period.
   ClickHouse: ClickHouse
   ClickHouse metrics: ClickHouse metrics
+  Competencies Mastered: Competencies Mastered
+  Competencies Mastered Over Time: Competencies Mastered Over Time
+  Competency: Competency
+  Competency Assessment Gradebook: Competency Assessment Gradebook
+  Competency Dashboard: Competency Dashboard
+  Competency ID: Competency ID
+  Competency Path: Competency Path
+  Competency Status: Competency Status
+  Competency · Rule: Competency · Rule
   Content Level: Content Level
   Correct Attempts: Correct Attempts
   Correct Attempts By Learner: Correct Attempts By Learner
@@ -77,6 +108,7 @@ en:
   Count over time of unique users who performed an action in Superset over the 
     selected time period.: Count over time of unique users who performed an 
     action in Superset over the selected time period.
+  Course: Course
   Course Comparison Dashboard: Course Comparison Dashboard
   Course Dashboard: Course Dashboard
   Course Data JSON: Course Data JSON
@@ -95,6 +127,7 @@ en:
   Course Order: Course Order
   Course Run: Course Run
   Course Start: Course Start
+  Course Status: Course Status
   Course Tag: Course Tag
   Course grade: Course grade
   Course name: Course name
@@ -111,6 +144,7 @@ en:
   Created: Created
   Created By Fk: Created By Fk
   Created On: Created On
+  Criterion ID: Criterion ID
   Cumulative Enrollments by Track: Cumulative Enrollments by Track
   Cumulative Interactions: Cumulative Interactions
   Current Active Enrollments By Mode: Current Active Enrollments By Mode
@@ -123,6 +157,7 @@ en:
   Datasource Name: Datasource Name
   Datasource Type: Datasource Type
   Date: Date
+  Demonstrated: Demonstrated
   Description: Description
   Display Name: Display Name
   Display Name With Location: Display Name With Location
@@ -134,6 +169,90 @@ en:
   Distribution of Current Course Grade: Distribution of Current Course Grade
   Dump ID: Dump ID
   Duration (Seconds): Duration (Seconds)
+  ? |-
+    Each learner's best grade on each competency assessment, and whether it met the mastery rule. Shown when the dashboard is filtered to one course or one competency, or when an assessment is clicked in Assessment Engagement.
+
+    **Layout**
+
+    - One row per learner, with a link to their Individual Learner dashboard.
+    - One column per assessment. An assessment that assesses several competencies has one column per competency, each with its mastery rule.
+
+    **Cells**
+
+    - The percentage is the learner's best grade on the assessment.
+    - **Met**: the grade met the mastery rule.
+    - **Below rule**: the grade was checked against the rule and did not meet it, a 0% included.
+    - **Not available**: the learner has a grade, but its result against the rule is not available. A grade earned before the competency was added to the assessment gets a result once the learner is graded again.
+    - **Not attempted**: the learner has not attempted the assessment. A 0% the platform records automatically for an assessment the learner never opened also shows as Not attempted.
+
+    **Notes**
+
+    - A grade is checked against the rule when the learner is graded, and Met is never taken away afterwards.
+    - Learners are listed by name, so two learners with the same name share a row.
+    - A learner with no name is listed by username, or by the first 8 characters of their anonymous id when the platform has no profile for them.
+    - The gradebook reads at most 50,000 learner and assessment cells; past that, learners are left out.
+  : |-
+    Each learner's best grade on each competency assessment, and whether it met the mastery rule. Shown when the dashboard is filtered to one course or one competency, or when an assessment is clicked in Assessment Engagement.
+
+    **Layout**
+
+    - One row per learner, with a link to their Individual Learner dashboard.
+    - One column per assessment. An assessment that assesses several competencies has one column per competency, each with its mastery rule.
+
+    **Cells**
+
+    - The percentage is the learner's best grade on the assessment.
+    - **Met**: the grade met the mastery rule.
+    - **Below rule**: the grade was checked against the rule and did not meet it, a 0% included.
+    - **Not available**: the learner has a grade, but its result against the rule is not available. A grade earned before the competency was added to the assessment gets a result once the learner is graded again.
+    - **Not attempted**: the learner has not attempted the assessment. A 0% the platform records automatically for an assessment the learner never opened also shows as Not attempted.
+
+    **Notes**
+
+    - A grade is checked against the rule when the learner is graded, and Met is never taken away afterwards.
+    - Learners are listed by name, so two learners with the same name share a row.
+    - A learner with no name is listed by username, or by the first 8 characters of their anonymous id when the platform has no profile for them.
+    - The gradebook reads at most 50,000 learner and assessment cells; past that, learners are left out.
+  ? |-
+    Each learner's progress on each competency: one row per learner, competency and course.
+
+    **Columns**
+
+    - **Learner**, **Username**, **Email**: the learner. A learner with no name shows their username, or the first 8 characters of their anonymous id when the platform has no profile for them.
+    - **Competency**: the competency's name.
+    - **Full Competency Path**: where the competency sits in its taxonomy, from the top level down. Empty for top-level competencies.
+    - **Course Name**: the course that assesses the competency. Empty when the learner has a status for the competency but is not enrolled in a course that assesses it; that row shows their status for the competency across all courses.
+    - **Competency Status**: Available, Partially Attempted, Not Demonstrated or Demonstrated, in this course. See Mastery Status Count per Competency, on the Overview tab, for what each status means.
+    - **Assessment Snapshot**: one square per assessment of the competency in this course: green met the mastery rule, red below the rule, grey no result yet. "1 of 2" counts the assessments met. Whether that is enough depends on how the competency combines its assessments (all of them, or any one), so a learner can be Demonstrated with assessments left. Not Applicable when the competency has no assessments of its own in the course, such as a parent competency assessed through its sub-competencies.
+    - **First Attempt**: the earliest of the learner's first scored answer on content tagged with the competency in this course, the first grading of one of its assessments in this course, and the first status shown in this row. Viewing content does not count.
+    - **Mastery Date**: when the learner reached Demonstrated. Empty otherwise.
+    - **Learner Dashboard**: opens the Individual Learner dashboard for the learner.
+
+    **Using the table**
+
+    - Rows are sorted by status, from Available to Demonstrated. Click a column header to sort by that column.
+    - The search box matches any part of a name, username, email or competency, ignoring case. For the other columns it matches the start of the text.
+    - The Status filter narrows the table to the selected statuses.
+  : |-
+    Each learner's progress on each competency: one row per learner, competency and course.
+
+    **Columns**
+
+    - **Learner**, **Username**, **Email**: the learner. A learner with no name shows their username, or the first 8 characters of their anonymous id when the platform has no profile for them.
+    - **Competency**: the competency's name.
+    - **Full Competency Path**: where the competency sits in its taxonomy, from the top level down. Empty for top-level competencies.
+    - **Course Name**: the course that assesses the competency. Empty when the learner has a status for the competency but is not enrolled in a course that assesses it; that row shows their status for the competency across all courses.
+    - **Competency Status**: Available, Partially Attempted, Not Demonstrated or Demonstrated, in this course. See Mastery Status Count per Competency, on the Overview tab, for what each status means.
+    - **Assessment Snapshot**: one square per assessment of the competency in this course: green met the mastery rule, red below the rule, grey no result yet. "1 of 2" counts the assessments met. Whether that is enough depends on how the competency combines its assessments (all of them, or any one), so a learner can be Demonstrated with assessments left. Not Applicable when the competency has no assessments of its own in the course, such as a parent competency assessed through its sub-competencies.
+    - **First Attempt**: the earliest of the learner's first scored answer on content tagged with the competency in this course, the first grading of one of its assessments in this course, and the first status shown in this row. Viewing content does not count.
+    - **Mastery Date**: when the learner reached Demonstrated. Empty otherwise.
+    - **Learner Dashboard**: opens the Individual Learner dashboard for the learner.
+
+    **Using the table**
+
+    - Rows are sorted by status, from Available to Demonstrated. Click a column header to sort by that column.
+    - The search box matches any part of a name, username, email or competency, ignoring case. For the other columns it matches the start of the text.
+    - The Status filter narrows the table to the selected statuses.
   Email: Email
   Emission Day: Emission Day
   Emission Hour: Emission Hour
@@ -161,18 +280,152 @@ en:
   Events Cnt: Events Cnt
   Fail Login Count: Fail Login Count
   Final Response Results: Final Response Results
+  First Attempt: First Attempt
+  First Attempt Date: First Attempt Date
   First Name: First Name
+  First Status Date: First Status Date
   First Try Correct Count: First Try Correct Count
+  Full Competency Path: Full Competency Path
   Full Views: Full Views
+  Grade Bin Start: Grade Bin Start
   Grade Bucket: Grade Bucket
+  Grade Cell: Grade Cell
   Grade Range: Grade Range
   Grade range: Grade range
   Graded: Graded
+  Graded Learner-Assessments: Graded Learner-Assessments
   Graded Learners: Graded Learners
   Graded Subsection Engagement: Graded Subsection Engagement
   Graded Subsection Performance: Graded Subsection Performance
+  Has Assessment Result: Has Assessment Result
+  Has Counted Grade: Has Counted Grade
   Help: Help
   Hierarchy Location: Hierarchy Location
+  Highest Grade: Highest Grade
+  ? |-
+    How learners' best grades on competency assessments are spread, in 10-point bands. If a learner attempted an assessment several times, only their best grade counts.
+
+    **How it is calculated**
+
+    - Assessments are the graded subsections (for example, a quiz or an exam) used to assess a competency.
+    - The grade is the learner's best score on the subsection: points earned over points possible across its problems.
+    - Each bar counts learner-assessment pairs: a learner graded on three assessments counts once in the band of each grade. An assessment that assesses several competencies counts once.
+    - Bands are 10 points wide: 70–80 holds grades from 70% to 79.9%, and a perfect 100% falls in 90–100. Empty bands stay on the chart at 0.
+    - Only currently enrolled learners who attempted the assessment are included. A 0% the platform records automatically for an assessment the learner never opened does not count as an attempt.
+    - Click an assessment in Assessment Engagement to see the distribution for that assessment only. The dashboard filters also apply.
+  : |-
+    How learners' best grades on competency assessments are spread, in 10-point bands. If a learner attempted an assessment several times, only their best grade counts.
+
+    **How it is calculated**
+
+    - Assessments are the graded subsections (for example, a quiz or an exam) used to assess a competency.
+    - The grade is the learner's best score on the subsection: points earned over points possible across its problems.
+    - Each bar counts learner-assessment pairs: a learner graded on three assessments counts once in the band of each grade. An assessment that assesses several competencies counts once.
+    - Bands are 10 points wide: 70–80 holds grades from 70% to 79.9%, and a perfect 100% falls in 90–100. Empty bands stay on the chart at 0.
+    - Only currently enrolled learners who attempted the assessment are included. A 0% the platform records automatically for an assessment the learner never opened does not count as an attempt.
+    - Click an assessment in Assessment Engagement to see the distribution for that assessment only. The dashboard filters also apply.
+  ? |-
+    How long learners took to demonstrate each competency, from their first attempt to the date they demonstrated it. Only learners who demonstrated the competency are included.
+
+    **How to read it**
+
+    - One box per competency. The line inside the box is the median learner, the box spans the middle half of the learners (25th to 75th percentile), and the whiskers reach the fastest and the slowest learner.
+    - The unit follows the Time grain filter: Hour or shorter shows hours, Day shows days, Week shows weeks, Month or longer shows months.
+    - Every box uses the Demonstrated colour, since the chart only covers demonstrated competencies.
+
+    **How it is calculated**
+
+    - First attempt is the earliest of the learner's first scored answer to a problem in content tagged with the competency (or one of its sub-competencies) in the course, the first time one of the competency's assessments in the course was graded against its mastery rule, and the first status the learner got for the competency. Viewing content does not count.
+    - Time to mastery is the time from the first attempt to the date the learner reached Demonstrated.
+    - A learner who demonstrated the competency in more than one course counts once, with their longest time.
+    - The Organization, Competency, Course and Status filters apply.
+    - The chart reads at most 50,000 learner and competency pairs.
+  : |-
+    How long learners took to demonstrate each competency, from their first attempt to the date they demonstrated it. Only learners who demonstrated the competency are included.
+
+    **How to read it**
+
+    - One box per competency. The line inside the box is the median learner, the box spans the middle half of the learners (25th to 75th percentile), and the whiskers reach the fastest and the slowest learner.
+    - The unit follows the Time grain filter: Hour or shorter shows hours, Day shows days, Week shows weeks, Month or longer shows months.
+    - Every box uses the Demonstrated colour, since the chart only covers demonstrated competencies.
+
+    **How it is calculated**
+
+    - First attempt is the earliest of the learner's first scored answer to a problem in content tagged with the competency (or one of its sub-competencies) in the course, the first time one of the competency's assessments in the course was graded against its mastery rule, and the first status the learner got for the competency. Viewing content does not count.
+    - Time to mastery is the time from the first attempt to the date the learner reached Demonstrated.
+    - A learner who demonstrated the competency in more than one course counts once, with their longest time.
+    - The Organization, Competency, Course and Status filters apply.
+    - The chart reads at most 50,000 learner and competency pairs.
+  ? |-
+    How many enrolled learners attempted each competency assessment, and how well they did. An assessment that assesses several competencies has one row per competency.
+
+    **Columns**
+
+    - **Assessment**: the graded subsection (for example, a quiz or an exam) that assesses the competency.
+    - **Course Name**: the course the assessment belongs to.
+    - **Competency**: the competency the assessment assesses.
+    - **Mastery Rule**: the grade a learner needs on this assessment to meet it for this competency, for example "80% or higher". It is the rule set on the assessment, or otherwise the default rule of its rule profile.
+    - **N Learners Attempted**: currently enrolled learners with a graded attempt on the assessment. The grey text and the bar show them as a share of the learners enrolled in the course. With the Status filter set, the share is of the enrolled learners with those statuses.
+    - **N Learners Not Attempted**: the other enrolled learners, also as a share of the enrolled learners.
+    - **Avg. Best Attempt Grade**: the average of the attempted learners' best grades. The fill shows the average and the dark tick shows the mastery rule. When the average does not meet the rule, the cell turns red and says how: "below rule" for an "or higher" rule, "above rule" for an "or lower" rule. A dash means no learner has attempted the assessment yet.
+    - **Course Dashboard**: opens the Course Dashboard for the course.
+
+    **Notes**
+
+    - A 0% the platform records automatically for an assessment the learner never opened counts as not attempted.
+    - Click an assessment to filter Assessment Grade Distribution and Competency Assessment Gradebook to it.
+    - Rows are sorted by the number of learners who attempted, highest first.
+  : |-
+    How many enrolled learners attempted each competency assessment, and how well they did. An assessment that assesses several competencies has one row per competency.
+
+    **Columns**
+
+    - **Assessment**: the graded subsection (for example, a quiz or an exam) that assesses the competency.
+    - **Course Name**: the course the assessment belongs to.
+    - **Competency**: the competency the assessment assesses.
+    - **Mastery Rule**: the grade a learner needs on this assessment to meet it for this competency, for example "80% or higher". It is the rule set on the assessment, or otherwise the default rule of its rule profile.
+    - **N Learners Attempted**: currently enrolled learners with a graded attempt on the assessment. The grey text and the bar show them as a share of the learners enrolled in the course. With the Status filter set, the share is of the enrolled learners with those statuses.
+    - **N Learners Not Attempted**: the other enrolled learners, also as a share of the enrolled learners.
+    - **Avg. Best Attempt Grade**: the average of the attempted learners' best grades. The fill shows the average and the dark tick shows the mastery rule. When the average does not meet the rule, the cell turns red and says how: "below rule" for an "or higher" rule, "above rule" for an "or lower" rule. A dash means no learner has attempted the assessment yet.
+    - **Course Dashboard**: opens the Course Dashboard for the course.
+
+    **Notes**
+
+    - A 0% the platform records automatically for an assessment the learner never opened counts as not attempted.
+    - Click an assessment to filter Assessment Grade Distribution and Competency Assessment Gradebook to it.
+    - Rows are sorted by the number of learners who attempted, highest first.
+  ? |-
+    How many learners are at each mastery status, for each competency. Each bar is one competency, split by status.
+
+    **Statuses**
+
+    - **Available**: the learner is enrolled in a course that assesses the competency, but has no status for it yet, usually because they have no graded work on its assessments.
+    - **Partially Attempted**: the learner has graded work on some of the competency's assessments, and the outcome is not decided yet.
+    - **Not Demonstrated**: the learner's graded work so far does not meet the competency's requirements in the course, for example a required assessment scored below its mastery rule. A later attempt that meets the rule can still change this.
+    - **Demonstrated**: the learner met the competency's requirements in the course. A Demonstrated status is never taken away, even if a later grade is lower.
+
+    **How it is counted**
+
+    - Statuses are calculated per course. A learner with different statuses in two courses that assess the same competency counts once in each of those statuses, so a bar can add up to more learners than took the competency.
+    - Learners currently enrolled in a course that assesses the competency are counted, plus any learner who already has a status for it.
+    - A parent competency is demonstrated when the learner demonstrates its own assessments, or all of its sub-competencies.
+    - The Organization, Competency, Course and Status filters apply.
+  : |-
+    How many learners are at each mastery status, for each competency. Each bar is one competency, split by status.
+
+    **Statuses**
+
+    - **Available**: the learner is enrolled in a course that assesses the competency, but has no status for it yet, usually because they have no graded work on its assessments.
+    - **Partially Attempted**: the learner has graded work on some of the competency's assessments, and the outcome is not decided yet.
+    - **Not Demonstrated**: the learner's graded work so far does not meet the competency's requirements in the course, for example a required assessment scored below its mastery rule. A later attempt that meets the rule can still change this.
+    - **Demonstrated**: the learner met the competency's requirements in the course. A Demonstrated status is never taken away, even if a later grade is lower.
+
+    **How it is counted**
+
+    - Statuses are calculated per course. A learner with different statuses in two courses that assess the same competency counts once in each of those statuses, so a bar can add up to more learners than took the competency.
+    - Learners currently enrolled in a course that assesses the competency are counted, plus any learner who already has a status for it.
+    - A parent competency is demonstrated when the learner demonstrates its own assessments, or all of its sub-competencies.
+    - The Organization, Competency, Course and Status filters apply.
   Http User Agent: Http User Agent
   Id: Id
   'In-Context Analytics: Course': 'In-Context Analytics: Course'
@@ -183,6 +436,7 @@ en:
   Incorrect Attempts By Learner: Incorrect Attempts By Learner
   Incorrect Attempts by Selected Learner: Incorrect Attempts by Selected Learner
   Individual Learner: Individual Learner
+  Individual Learner Mastery: Individual Learner Mastery
   Initial Responses: Initial Responses
   Instance Health: Instance Health
   Interaction Type: Interaction Type
@@ -194,6 +448,9 @@ en:
   Last Visit Date: Last Visit Date
   Last Visited: Last Visited
   Last course syncronized: Last course syncronized
+  Latest Grade: Latest Grade
+  Learner: Learner
+  Learner Assessment: Learner Assessment
   Learner Performance: Learner Performance
   Learner Performance Breakdown: Learner Performance Breakdown
   Learner Status: Learner Status
@@ -201,16 +458,32 @@ en:
   Learners: Learners
   Learners with Passing Grade: Learners with Passing Grade
   Login Count: Login Count
+  Mastery Date: Mastery Date
+  Mastery Details: Mastery Details
+  Mastery Progress Overview: Mastery Progress Overview
+  Mastery Rule: Mastery Rule
+  Mastery Rule Comparison: Mastery Rule Comparison
+  Mastery Rule Threshold: Mastery Rule Threshold
+  Mastery Status: Mastery Status
+  Mastery Status % Breakdown per Competency: Mastery Status % Breakdown per 
+    Competency
+  Mastery Status Count per Competency: Mastery Status Count per Competency
   Median Attempts: Median Attempts
   Median Course Grade: Median Course Grade
   Memory Usage (KB): Memory Usage (KB)
   Memory Usage Mb: Memory Usage Mb
+  Met: Met
   Modified: Modified
   More details: More details
   Most-used Charts: Most-used Charts
   Most-used Dashboards: Most-used Dashboards
+  N Learners Attempted: N Learners Attempted
+  N Learners Attempted (number): N Learners Attempted (number)
+  N Learners Not Attempted: N Learners Not Attempted
+  N Learners Not Attempted (number): N Learners Not Attempted (number)
   Name: Name
   Name Org: Name Org
+  Not Demonstrated: Not Demonstrated
   Number of Learners: Number of Learners
   Number of Learners who Attempted the Problem: Number of Learners who Attempted
     the Problem
@@ -232,8 +505,10 @@ en:
   Page Engagement per Section/Subsection: Page Engagement per Section/Subsection
   Page Engagement per Subsection: Page Engagement per Subsection
   Pages: Pages
+  Parent Competency: Parent Competency
   Partial Views: Partial Views
   Partial and Full Video Views: Partial and Full Video Views
+  Partially Attempted: Partially Attempted
   Passed: Passed
   Passed/Failed: Passed/Failed
   Password: Password
@@ -298,6 +573,8 @@ en:
   Slice ID: Slice ID
   Slice Name: Slice Name
   Slowest ClickHouse Queries: Slowest ClickHouse Queries
+  Status: Status
+  Status Rank: Status Rank
   Subsection Block Id: Subsection Block Id
   Subsection Location and Name: Subsection Location and Name
   Subsection Name and Location: Subsection Name and Location
@@ -314,10 +591,55 @@ en:
   Tag: Tag
   Tags: Tags
   Tags Str: Tags Str
+  Taxonomy ID: Taxonomy ID
+  ? |-
+    The running total of competencies demonstrated by learners, by the date each one was demonstrated.
+
+    **How it is calculated**
+
+    - Each point adds the competencies demonstrated in that period to the total so far. The Time grain filter sets the period: day, week, month, and so on.
+    - One learner demonstrating one competency in one course adds 1. The same learner demonstrating the same competency in a second course adds another 1.
+    - A parent competency demonstrated through its sub-competencies adds 1 for each course that assesses it, on the date it was demonstrated.
+    - The date is when the learner reached Demonstrated.
+    - The Organization, Competency, Course and Status filters apply. Drag across the chart to zoom into a period.
+    - The chart reads at most 50,000 periods; with a very fine Time grain over a long range, later periods are left out.
+  : |-
+    The running total of competencies demonstrated by learners, by the date each one was demonstrated.
+
+    **How it is calculated**
+
+    - Each point adds the competencies demonstrated in that period to the total so far. The Time grain filter sets the period: day, week, month, and so on.
+    - One learner demonstrating one competency in one course adds 1. The same learner demonstrating the same competency in a second course adds another 1.
+    - A parent competency demonstrated through its sub-competencies adds 1 for each course that assesses it, on the date it was demonstrated.
+    - The date is when the learner reached Demonstrated.
+    - The Organization, Competency, Course and Status filters apply. Drag across the chart to zoom into a period.
+    - The chart reads at most 50,000 periods; with a very fine Time grain over a long range, later periods are left out.
+  ? |-
+    The same counts as Mastery Status Count per Competency, shown as shares, so competencies with different numbers of learners can be compared. Each bar adds up to 100%.
+
+    **How it is calculated**
+
+    - Each status's share is its learner count divided by the total of the four status counts for that competency.
+    - A learner with different statuses in two courses counts in each of those statuses, so the shares are of the status counts, not of distinct learners.
+    - See Mastery Status Count per Competency for what each status means.
+    - The Organization, Competency, Course and Status filters apply.
+  : |-
+    The same counts as Mastery Status Count per Competency, shown as shares, so competencies with different numbers of learners can be compared. Each bar adds up to 100%.
+
+    **How it is calculated**
+
+    - Each status's share is its learner count divided by the total of the four status counts for that competency.
+    - A learner with different statuses in two courses counts in each of those statuses, so the shares are of the status counts, not of distinct learners.
+    - See Mastery Status Count per Competency for what each status means.
+    - The Organization, Competency, Course and Status filters apply.
   Time Grain: Time Grain
   Time Last Dumped: Time Last Dumped
   Time Range: Time Range
   Time Stamp: Time Stamp
+  Time Unit: Time Unit
+  Time grain: Time grain
+  Time to Mastery: Time to Mastery
+  Time to Mastery (seconds): Time to Mastery (seconds)
   ? To view the number of views across the duration of a single video, click the
     name of the video in the Video Link column in table above.
   : To view the number of views across the duration of a single video, click the
